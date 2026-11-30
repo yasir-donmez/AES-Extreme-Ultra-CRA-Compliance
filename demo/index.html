@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AES Extreme Ultra 2136 — 3D</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Sade Üst Şerit -->
+  <header class="hud-top">
+    <div class="brand-card">
+      <div class="brand-dot" id="status-dot"></div>
+      <div class="brand-title">AES EXTREME ULTRA <span class="model-tag">2136</span></div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn-icon active-toggle" id="btn-labels" title="Parça Etiketlerini Aç/Kapat (L)">🏷️ Etiketler</button>
+      <button class="btn-icon" id="btn-manual-mode" title="Manuel Kontrolleri Aç/Kapat (M)">🎛️ Manuel</button>
+      <button class="btn-icon hidden" id="btn-xray" title="Ön Kapağı Aç / İçini Gör (X)">👁 İçini Gör</button>
+      <button class="btn-icon hidden" id="btn-reset-cam" title="Kamerayı Sıfırla (R)">🎥</button>
+    </div>
+  </header>
+
+  <!-- Sol Kamera Açıları (Sadece Manuel Modda Görünür) -->
+  <aside class="cam-strip hidden" id="cam-strip">
+    <button class="cam-btn active" data-cam="overview">Genel</button>
+    <button class="cam-btn" data-cam="infeed">Besleme & Label X</button>
+    <button class="cam-btn" data-cam="gantry">Kafa & Kesit</button>
+    <button class="cam-btn" data-cam="hmi">HMI, USB & Çıkış</button>
+    <button class="cam-btn" data-cam="cabinet">Pano, Vakum & ATEX</button>
+  </aside>
+
+  <!-- Alt Senaryo Yönetmeni + Opsiyonel Manuel Kontrol -->
+  <footer class="hud-bottom">
+    <!-- Varsayılan: 3 Senaryolu Otomatik Yönetmen Çubuğu -->
+    <div class="director-dock" id="director-dock">
+      <div class="director-row">
+        <button class="act-btn primary" id="btn-play-all">▶ Tümünü Oynat (2 dk)</button>
+        <button class="act-btn" id="btn-play-s1">1️⃣ Makine Tanıtımı (33 sn)</button>
+        <button class="act-btn" id="btn-play-s2">2️⃣ Güçlü Yönler (40 sn)</button>
+        <button class="act-btn" id="btn-play-s3">3️⃣ Zayıf Yönler & Patlama (48 sn)</button>
+        <button class="act-btn danger-outline hidden" id="btn-stop-dir">⏹ Durdur</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="scenario-stage-label">Hazır — Başlatmak için bir senaryo seç</span>
+          <span id="scenario-time-label">00 / 121 sn</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="scenario-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manuel Mod Çubuğu (Varsayılan Gizli) -->
+    <div class="manual-dock hidden" id="manual-dock">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="run">1. Çalıştır</button>
+        <button class="tab-btn" data-tab="strengths">2. Güçlü Yönler</button>
+        <button class="tab-btn" data-tab="weaknesses">3. Riskler</button>
+      </div>
+
+      <div class="action-row" id="panel-run">
+        <button class="act-btn primary" id="btn-toggle-run">▶ Çalıştır</button>
+        <button class="act-btn" id="btn-feed-panel">📦 Besle & Etiketle</button>
+        <button class="act-btn" id="btn-drill-mode">🔩 DH22 Delik</button>
+        <button class="act-btn" id="btn-tool-change">🔄 Takım Değiştir</button>
+        <button class="act-btn" id="btn-outfeed-panel">📤 Çıkışa Gönder</button>
+      </div>
+
+      <div class="action-row hidden" id="panel-strengths">
+        <button class="act-btn" id="btn-str-speed">⚡ Hız & İç Mekanik</button>
+        <button class="act-btn" id="btn-str-vacuum">🟦 VacuBoost Vakum</button>
+        <button class="act-btn danger-outline" id="btn-str-sto">🛑 Işık Perdesi / STO</button>
+        <button class="act-btn" id="btn-clear-sto">✅ Sıfırla</button>
+      </div>
+
+      <div class="action-row hidden" id="panel-weaknesses">
+        <button class="act-btn warn-outline" id="btn-weak-surface">🌐 Saldırı Yüzeyi (USB / Ağ)</button>
+        <button class="act-btn danger-outline" id="btn-weak-atex">💨 ATEX Toz Sabotajı</button>
+        <button class="act-btn shield-outline" id="btn-def-iec">🛡️ IEC 62443 Kalkanı</button>
+        <button class="act-btn" id="btn-clear-risk">✅ Sıfırla</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/machine.js"></script>
+  <script src="js/systems.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
